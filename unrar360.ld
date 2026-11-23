@@ -1,5 +1,5 @@
-/* Lays unrar360 out for xsdk's elf2xex --dll, as xsdk's src/xsdk.ld lays out a title: read-only, code and writable data
-   each on their own 64 KB pages. */
+/* Lays unrar360 out for xsdk's elf2xex --title-dll, as xsdk's src/xsdk.ld lays out a title: read-only, code and
+   writable data each on their own 64 KB pages. */
 OUTPUT_FORMAT("elf32-powerpc")
 OUTPUT_ARCH(powerpc:common)
 ENTRY(unrar360_entry)
@@ -9,8 +9,9 @@ SECTIONS
 	/* Clear of the title (0x82000000) and the Silverlight runtime's modules, the last of which ends at 0x8B860000 and
 	   the next starts at 0x942B0000 (the Plex 0.0.0.7 runtime's XEX headers). On a console, XexLoadImage refuses
 	   0x8A000000, 0x8C000000 and 0x8E000000 in a Silverlight app's process (STATUS_CONFLICTING_ADDRESSES), and
-	   Silverlight360.Https has 0x8D000000, so this is at 0x8F000000. The Makefile's elf2xex --base says the same. */
-	. = 0x8F000000 + 0x1000;
+	   Silverlight360.Https has 0x8D000000, so this is at 0x8F000000: the Makefile's BASE, which its link gives as
+	   xsdk_dll_base, where elf2xex reads it. */
+	. = xsdk_dll_base + 0x1000;
 	.rdata : {
 		*(.rodata .rodata.* .gnu.linkonce.r.*)
 		*(.sdata2 .sdata2.* .sbss2 .sbss2.*)

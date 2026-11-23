@@ -36,6 +36,8 @@ static uint32_t eh_frame_object[16];
 void *__dso_handle = &__dso_handle;
 
 void *sbrk(ptrdiff_t increment);
+void *__xsdk_heap_map(size_t size_bytes);
+int __xsdk_heap_unmap(void *base);
 
 static uintptr_t heap_base;
 static uintptr_t heap_end;
@@ -92,6 +94,22 @@ void *sbrk(ptrdiff_t increment)
 	void *old_break = (void *)heap_break;
 	heap_break = new_break;
 	return old_break;
+}
+
+// newlib's malloc asks these for a block of 256 KB or more, to map it apart from the heap (xsdk src/sbrk.c, which has
+// them beside its sbrk, so defining them here keeps that one out of the link). A block mapped apart would be outside
+// the room unrar360_init reserved, so none is: malloc then takes the block from sbrk, as it does a smaller one, and has
+// nothing to unmap.
+void *__xsdk_heap_map(size_t size_bytes)
+{
+	(void)size_bytes;
+	return NULL;
+}
+
+int __xsdk_heap_unmap(void *base)
+{
+	(void)base;
+	return -1;
 }
 
 int32_t unrar360_init(uint32_t heap_bytes)
