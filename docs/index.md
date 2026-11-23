@@ -31,4 +31,4 @@ Then see [Adding it to an app](using.md). To build it yourself, see [Building](b
 
 ## Where it runs
 
-In [xenia-edge](https://github.com/jessenic/xenia-edge), where every check of the sample passes, and on a console (retail kernel 2.0.17559, running unsigned code), where the DLL loads in a Silverlight app's process beside [Silverlight360.Https](https://digiex.github.io/Silverlight360.Https/). See [Testing](testing.md) for what was checked where.
+In [xenia-edge](https://github.com/has207/xenia-edge), where every check of the sample passes, and on a console (retail kernel 2.0.17559, running unsigned code), where the DLL loads in a Silverlight app's process beside [Silverlight360.Https](https://digiex.github.io/Silverlight360.Https/). See [Testing](testing.md) for what was checked where.
