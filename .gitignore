@@ -2,7 +2,7 @@ build/
 bin/
 obj/
 *.user
-unrar360.xex
+unrar360.dll
 __pycache__/
 site/
 # Fetched by tools/Configure.ps1

@@ -1,6 +1,6 @@
 # Silverlight360.UnRAR
 
-Extracts RAR archives on the Xbox 360's own drives from a [Silverlight360](https://github.com/Digiex/Silverlight360) app. UnRAR 7.3.2's library, built with xsdk into a DLL of its own, `unrar360.xex`, does the reading, decompressing and writing natively; the app passes paths and watches progress through `RarExtractor`.
+Extracts RAR archives on the Xbox 360's own drives from a [Silverlight360](https://github.com/Digiex/Silverlight360) app. UnRAR 7.3.2's library, built with xsdk into a DLL of its own, `unrar360.dll`, does the reading, decompressing and writing natively; the app passes paths and watches progress through `RarExtractor`.
 
 ```csharp
 using (var rar = new RarExtractor())
@@ -22,7 +22,7 @@ A [release](https://github.com/Digiex/Silverlight360.UnRAR/releases) has what an
 
 | | |
 |---|---|
-| `unrar360.xex` | The DLL, at base `0x8F000000` |
+| `unrar360.dll` | The DLL, at base `0x8F000000` |
 | `Silverlight360.UnRAR.dll`, `Silverlight360.UnRAR.xml` | The C# side, `RarExtractor`, with its documentation for IntelliSense. It needs Silverlight360.Common, which an app built with Silverlight360 has |
 | `licenses/unrar.txt`, `THIRD-PARTY-NOTICES.md` | UnRAR's license, which goes with the DLL |
 | `LICENSE.md`, `README.md`, `BUILD.txt` | Silverlight360.UnRAR's license, and what the release was built from |

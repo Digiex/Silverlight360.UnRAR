@@ -87,9 +87,9 @@ In addition to the terms above, the licensor grants the licenses above only
 on this condition: any project made with the software must include a visible
 reference to https://github.com/Digiex/Silverlight360.UnRAR in its documentation, credits
 or "about" information. A project made with the software includes an app
-shipped with unrar360.xex or Silverlight360.UnRAR.dll, and any work based on its code
+shipped with unrar360.dll or Silverlight360.UnRAR.dll, and any work based on its code
 or documentation.
 
 This condition applies only to the software in this repository. It doesn't
-cover UnRAR's source, which unrar360.xex is built from and which keeps its
+cover UnRAR's source, which unrar360.dll is built from and which keeps its
 own license (licenses/unrar.txt); see THIRD-PARTY-NOTICES.md.

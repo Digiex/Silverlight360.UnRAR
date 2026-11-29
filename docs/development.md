@@ -34,7 +34,7 @@ As Silverdash360's and Silverlight360.Https's release scripts do:
 2. The version is `-Version` if given, else the last release's (the highest `v<version>` tag) with its patch, or `-Bump`'s part, raised. It's tagged `v<version>` on the commit, by `gh`.
 3. The DLL is built from scratch in WSL (`make clean`, then `make`), with what `tools\Configure.ps1` set up.
 4. `Silverlight360.UnRAR.dll` and `Silverlight360.UnRAR.xml` are built from `csharp\Silverlight360.UnRAR.csproj` by Silverlight360's `tools\Build-XboxApp.ps1`, so a release needs Silverlight360 configured.
-5. `Silverlight360.UnRAR-<version>.zip`, in `build\release`, has in a `Silverlight360.UnRAR` folder `unrar360.xex`, `Silverlight360.UnRAR.dll`, `Silverlight360.UnRAR.xml`, `README.md`, `LICENSE.md`, `THIRD-PARTY-NOTICES.md`, `licenses\` and `BUILD.txt`, which records the commits of Silverlight360.UnRAR and xsdk it was built from, UnRAR's version, and the toolchain.
+5. `Silverlight360.UnRAR-<version>.zip`, in `build\release`, has in a `Silverlight360.UnRAR` folder `unrar360.dll`, `Silverlight360.UnRAR.dll`, `Silverlight360.UnRAR.xml`, `README.md`, `LICENSE.md`, `THIRD-PARTY-NOTICES.md`, `licenses\` and `BUILD.txt`, which records the commits of Silverlight360.UnRAR and xsdk it was built from, UnRAR's version, and the toolchain.
 6. The release's notes are the commits since the last release, and the zip is its file.
 
 It needs the GitHub CLI (`gh`), signed in, unless `-DryRun`. Test a build before releasing it ([Testing](testing.md)): the script builds it, it doesn't run it.

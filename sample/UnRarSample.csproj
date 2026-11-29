@@ -37,7 +37,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- Built by the Makefile in WSL; the package puts it beside default.xex. -->
-    <Content Include="..\unrar360.xex"><Link>unrar360.xex</Link></Content>
+    <Content Include="..\unrar360.dll"><Link>unrar360.dll</Link></Content>
   </ItemGroup>
   <Import Project="$(XboxSilverlightSdk)\msbuild\XboxSilverlight.targets" />
 </Project>

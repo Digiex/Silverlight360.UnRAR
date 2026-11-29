@@ -25,7 +25,7 @@ Then, in WSL, in the repository's folder:
 make -j$(nproc)
 ```
 
-That writes `unrar360.xex` (750 KB). UnRAR's source is built as it comes, with `src/compat.h` included ahead of it for what xsdk lacks, so it isn't modified. `make clean` starts over; the Makefile's `XSDK`, `TOOLCHAIN` and `ELF2XEX` can be given on its command line to build with something else.
+That writes `unrar360.dll` (750 KB). UnRAR's source is built as it comes, with `src/compat.h` included ahead of it for what xsdk lacks, so it isn't modified. `make clean` starts over; the Makefile's `XSDK`, `TOOLCHAIN` and `ELF2XEX` can be given on its command line to build with something else.
 
 ## Silverlight360.UnRAR.dll
 

@@ -1,6 +1,6 @@
 # Third-party notices
 
-`unrar360.xex` is built from UnRAR's source, which keeps its own license, not Silverlight360.UnRAR's (`LICENSE.md`). An app that ships `unrar360.xex` ships this notice and the license with it: a release has them in its `licenses` folder.
+`unrar360.dll` is built from UnRAR's source, which keeps its own license, not Silverlight360.UnRAR's (`LICENSE.md`). An app that ships `unrar360.dll` ships this notice and the license with it: a release has them in its `licenses` folder.
 
 ## UnRAR
 

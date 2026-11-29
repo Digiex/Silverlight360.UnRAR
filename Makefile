@@ -1,4 +1,4 @@
-# Builds unrar360.xex, UnRAR's library in an Xbox 360 DLL, with xsdk's toolchain. In WSL: make
+# Builds unrar360.dll, UnRAR's library in an Xbox 360 DLL, with xsdk's toolchain. In WSL: make
 # XSDK is an xsdk checkout with elf2xex --title-dll and a built libxsdk.a, the dll-modules build XboxNGen uses, and
 # TOOLCHAIN its compiler's prefix: tools/Configure.ps1 finds or sets them up and writes them to config.mk. It also
 # fetches UnRAR's source into third_party/unrar.
@@ -27,9 +27,9 @@ CXXFLAGS := $(TARGET_FLAGS) -std=c++17 $(UNRAR_DEFINES) -I$(XSDK)/include -I$(UN
 UNRAR_CXXFLAGS := $(CXXFLAGS) -w -include src/compat.h
 LIBS := -Wl,--start-group -lstdc++ $(XSDK)/build/libxsdk.a -lc -lm -lgcc -Wl,--end-group
 
-all: unrar360.xex
+all: unrar360.dll
 
-unrar360.xex: $(BUILD)/unrar360.elf
+unrar360.dll: $(BUILD)/unrar360.elf
 	@grep -q -e '--title-dll' $(ELF2XEX) || { echo "$(ELF2XEX) has no --title-dll: use xsdk's dll-modules build" \
 		"(https://github.com/jessenic/xsdk), which tools/Configure.ps1 finds or clones."; exit 1; }
 	python3 $(ELF2XEX) --title-dll $< $@
@@ -54,6 +54,6 @@ $(BUILD):
 	mkdir -p $(BUILD)/unrar
 
 clean:
-	rm -rf $(BUILD) unrar360.xex
+	rm -rf $(BUILD) unrar360.dll
 
 .PHONY: all clean

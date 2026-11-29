@@ -5,7 +5,7 @@ using Silverlight360;
 namespace Silverlight360.UnRAR
 {
     /// <summary>
-    /// Extracts RAR archives on the console's drives with unrar360.xex, which
+    /// Extracts RAR archives on the console's drives with unrar360.dll, which
     /// goes in the package beside default.xex. Paths are the console's, as
     /// xsdk names its drives: "hdd:\Games\a.rar", "usb:\a.rar", "game:\a.rar".
     /// The native side reads and writes the files itself, so an archive never
@@ -26,7 +26,7 @@ namespace Silverlight360.UnRAR
         public const int MissingPassword = 22;
         public const int BadPassword = 24;
 
-        private const string Module = "unrar360.xex";
+        private const string Module = "unrar360.dll";
 
         // src/extract.cpp's Progress, big-endian.
         private const int CancelOffset = 0;

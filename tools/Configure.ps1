@@ -19,7 +19,7 @@ C# side and the sample. Run it first, after cloning.
 5. Silverlight360, for Silverlight360.UnRAR.dll and the sample: -Silverlight360, its environment variable, the last configuration, or a
    checkout beside this repository (XboxSilverlightSdk or Silverlight360). With none, it offers to clone
    https://github.com/Digiex/Silverlight360 beside it (-CloneSilverlight360 without asking). Building
-   unrar360.xex doesn't need it; tools\Release.ps1 does.
+   unrar360.dll doesn't need it; tools\Release.ps1 does.
 
 It writes, at the repository's root (git ignores them):
   config.mk     XSDK and TOOLCHAIN, as WSL sees them, which the Makefile reads

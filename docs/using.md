@@ -3,7 +3,7 @@
 An app needs the C# side and the DLL beside `default.xex`:
 
 - **`Silverlight360.UnRAR.dll`**, `RarExtractor`, with `Silverlight360.UnRAR.xml` beside it for IntelliSense: a reference to the release's DLL, or a `ProjectReference` to the repository's `csharp/Silverlight360.UnRAR.csproj`.
-- **`unrar360.xex`**, as `Content`.
+- **`unrar360.dll`**, as `Content`.
 
 The C# side uses `NativeBuffer` from Silverlight360's [common library](https://digiex.github.io/Silverlight360/common-library/), Silverlight360.Common, for the progress the DLL writes. An app built with Silverlight360 references that library already, and its build puts `Silverlight360.Common.dll` in the package.
 
@@ -15,11 +15,11 @@ In the app's project, as `sample/UnRarSample.csproj` has them:
   <!-- or, from a release: <Reference Include="Silverlight360.UnRAR"><HintPath>..\Silverlight360.UnRAR\Silverlight360.UnRAR.dll</HintPath></Reference> -->
 </ItemGroup>
 <ItemGroup>
-  <Content Include="..\Silverlight360.UnRAR\unrar360.xex"><Link>unrar360.xex</Link></Content>
+  <Content Include="..\Silverlight360.UnRAR\unrar360.dll"><Link>unrar360.dll</Link></Content>
 </ItemGroup>
 ```
 
-Ship the release's `licenses/unrar.txt` and `THIRD-PARTY-NOTICES.md` with them: `unrar360.xex` is built from UnRAR's source, under its own license. Silverlight360.UnRAR's own license asks for a visible reference to <https://github.com/Digiex/Silverlight360.UnRAR> in the app's documentation, credits or "about" information (see [Licenses](licenses.md)).
+Ship the release's `licenses/unrar.txt` and `THIRD-PARTY-NOTICES.md` with them: `unrar360.dll` is built from UnRAR's source, under its own license. Silverlight360.UnRAR's own license asks for a visible reference to <https://github.com/Digiex/Silverlight360.UnRAR> in the app's documentation, credits or "about" information (see [Licenses](licenses.md)).
 
 ## Extracting
 

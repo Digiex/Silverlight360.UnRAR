@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds unrar360.xex from scratch and publishes it on GitHub Releases, with what an app needs beside it.
+Builds unrar360.dll from scratch and publishes it on GitHub Releases, with what an app needs beside it.
 
 .DESCRIPTION
 As Silverdash360's and XboxNGen's tools\Release.ps1 do:
@@ -11,7 +11,7 @@ As Silverdash360's and XboxNGen's tools\Release.ps1 do:
 3. The DLL is built from scratch in WSL (make clean, then make), with what tools\Configure.ps1 set up: xsdk's
    dll-modules build and its toolchain (config.mk), and UnRAR's source it fetched.
 4. Silverlight360.UnRAR.dll and Silverlight360.UnRAR.xml are built from csharp\Silverlight360.UnRAR.csproj by Silverlight360's tools\Build-XboxApp.ps1.
-5. build\release\Silverlight360.UnRAR-<version>.zip has, in a Silverlight360.UnRAR folder, unrar360.xex,
+5. build\release\Silverlight360.UnRAR-<version>.zip has, in a Silverlight360.UnRAR folder, unrar360.dll,
    Silverlight360.UnRAR.dll and Silverlight360.UnRAR.xml, README.md, LICENSE.md, THIRD-PARTY-NOTICES.md,
    licenses\ and BUILD.txt: what was built from what.
 6. The release's notes are the commits since the last release, and the zip is its file.
@@ -93,7 +93,7 @@ Write-Host ("Version $Version" + $(if ($last) { ", after $($last.Tag)" } else { 
 # 3. The DLL, from scratch.
 wsl --cd $root -e bash -lc 'set -e; make clean; make -j$(nproc)'
 if ($LASTEXITCODE) { throw 'The build failed.' }
-foreach ($built in 'unrar360.xex') {
+foreach ($built in 'unrar360.dll') {
     if (-not (Test-Path -LiteralPath (Join-Path $root $built))) { throw "The build made no $built." }
 }
 $toolchainName = wsl -e bash -lc "${toolchain}gcc --version | head -n 1"
@@ -110,7 +110,7 @@ $out = Join-Path $root 'build\release'
 $staging = Join-Path $out 'Silverlight360.UnRAR'
 if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Recurse -Force }
 $files = @(Invoke-Git ls-files README.md LICENSE.md THIRD-PARTY-NOTICES.md licenses) +
-    'unrar360.xex'
+    'unrar360.dll'
 foreach ($f in $files) {
     $to = Join-Path $staging $f
     $null = New-Item -ItemType Directory (Split-Path $to -Parent) -Force
@@ -129,11 +129,11 @@ Built from commit $($commit.Substring(0, 12)), with:
 - $toolchainName
 - Silverlight360 $(Get-Commit $sdk), for Silverlight360.UnRAR.dll
 
-unrar360.xex is the DLL, at base 0x8F000000, which goes beside an app's default.xex. Silverlight360.UnRAR.dll is the
+unrar360.dll is the DLL, at base 0x8F000000, which goes beside an app's default.xex. Silverlight360.UnRAR.dll is the
 C# side, RarExtractor, with Silverlight360.UnRAR.xml, its documentation for IntelliSense; it needs
 Silverlight360.Common, which an app built with Silverlight360 has. See https://digiex.github.io/Silverlight360.UnRAR/using/.
 
-UnRAR's license, licenses\unrar.txt, and THIRD-PARTY-NOTICES.md go with unrar360.xex.
+UnRAR's license, licenses\unrar.txt, and THIRD-PARTY-NOTICES.md go with unrar360.dll.
 "@
 Write-Utf8 (Join-Path $staging 'BUILD.txt') ($build -split "`r?`n")
 $zip = Join-Path $out "Silverlight360.UnRAR-$Version.zip"
@@ -148,7 +148,7 @@ foreach ($candidate in ($released | Sort-Object Version -Descending)) {
 $range = if ($previous) { "$previous..$commit" } else { $commit }
 $notes = @(if ($previous) { "## Changes since $previous" } else { '## Changes' }) + ''
 $notes += Invoke-Git log $range --no-merges --format='- %s (%h)'
-$notes += '', ("From $($commit.Substring(0, 7)). The zip has unrar360.xex, to go beside an app's default.xex, " +
+$notes += '', ("From $($commit.Substring(0, 7)). The zip has unrar360.dll, to go beside an app's default.xex, " +
     'Silverlight360.UnRAR.dll with its XML documentation, and UnRAR''s license, which goes with them: see BUILD.txt ' +
     'in it.')
 $notesFile = Join-Path $out 'notes.md'

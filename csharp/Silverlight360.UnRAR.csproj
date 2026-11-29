@@ -3,7 +3,7 @@
     Silverlight360.UnRAR's C# side as a class library, Silverlight360.UnRAR.dll
     with its XML documentation: RarExtractor. It uses NativeBuffer from
     Silverlight360.Common, which the SDK's targets reference. An app references
-    this project (or the DLL from a release) and puts unrar360.xex beside
+    this project (or the DLL from a release) and puts unrar360.dll beside
     default.xex.
   -->
   <!-- Silverlight360's folder, as tools\Configure.ps1 found it. -->

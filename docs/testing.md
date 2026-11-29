@@ -23,6 +23,6 @@ On 2026-11-02, at the old base, the large archive also came out byte for byte as
 
 ## On a console
 
-Before an app calls a new build, check that the console loads it: a DllImport of a module that can't load turns into a call through null, which can power the console off. The CLR loads a DllImport module as `GAME:\<name>` with `XexLoadImage` flags 9; Silverdash360's debug server does the same with `xex.probe GAME:\unrar360.xex 9`, then unloads it.
+Before an app calls a new build, check that the console loads it: a DllImport of a module that can't load turns into a call through null, which can power the console off. The CLR loads a DllImport module as `GAME:\<name>` with `XexLoadImage` flags 9; Silverdash360's debug server does the same with `xex.probe GAME:\unrar360.dll 9`, then unloads it.
 
 What ran on a console, 2026-11-07 (retail kernel 2.0.17559, running unsigned code): `XexLoadImage` loaded the DLL at `0x8F000000` (status 0) in Silverdash360's process, with Silverlight360.Https's DLL loaded at `0x8D000000`. The first build, at `0x8C000000`, couldn't have: that base is taken in a Silverlight app's process there. An extraction on a console hasn't been run yet.
