@@ -151,7 +151,7 @@ cd Silverlight360.UnRAR
 <p>Then, in WSL, in the repository's folder:</p>
 <pre><code class="language-bash">make -j$(nproc)
 </code></pre>
-<p>That writes <code>unrar360.xex</code> (750 KB). UnRAR's source is built as it comes, with <code>src/compat.h</code> included ahead of it for what xsdk lacks, so it isn't modified. <code>make clean</code> starts over; the Makefile's <code>XSDK</code>, <code>TOOLCHAIN</code> and <code>ELF2XEX</code> can be given on its command line to build with something else.</p>
+<p>That writes <code>unrar360.dll</code> (750 KB). UnRAR's source is built as it comes, with <code>src/compat.h</code> included ahead of it for what xsdk lacks, so it isn't modified. <code>make clean</code> starts over; the Makefile's <code>XSDK</code>, <code>TOOLCHAIN</code> and <code>ELF2XEX</code> can be given on its command line to build with something else.</p>
 <h2 id="silverlight360unrardll">Silverlight360.UnRAR.dll<a class="headerlink" href="#silverlight360unrardll" title="Permanent link">&para;</a></h2>
 <p>The C# side builds as a Silverlight360 class library, in PowerShell, with Silverlight360 where <code>.\tools\Configure.ps1 -Show</code> says (here beside this repository, as <code>XboxSilverlightSdk</code>):</p>
 <pre><code class="language-powershell">..\XboxSilverlightSdk\tools\Build-XboxApp.ps1 -Project .\csharp\Silverlight360.UnRAR.csproj

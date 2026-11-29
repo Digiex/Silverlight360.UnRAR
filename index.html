@@ -110,7 +110,7 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="silverlight360unrar">Silverlight360.UnRAR<a class="headerlink" href="#silverlight360unrar" title="Permanent link">&para;</a></h1>
-<p>Extracts RAR archives on the Xbox 360's own drives from a <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> app. UnRAR 7.3.2's library, built with xsdk into a DLL of its own, <code>unrar360.xex</code>, does the reading, decompressing and writing natively; the app passes paths and watches progress through <code>RarExtractor</code>.</p>
+<p>Extracts RAR archives on the Xbox 360's own drives from a <a href="https://github.com/Digiex/Silverlight360">Silverlight360</a> app. UnRAR 7.3.2's library, built with xsdk into a DLL of its own, <code>unrar360.dll</code>, does the reading, decompressing and writing natively; the app passes paths and watches progress through <code>RarExtractor</code>.</p>
 <pre><code class="language-csharp">using (var rar = new RarExtractor())
 {
     // On a thread of its own: Extract returns when the archive is done.
@@ -132,7 +132,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>unrar360.xex</code></td>
+<td><code>unrar360.dll</code></td>
 <td>The DLL, at base <code>0x8F000000</code></td>
 </tr>
 <tr>
@@ -205,5 +205,5 @@
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-11-23 10:21:59.408353+00:00
+Build Date UTC : 2026-11-29 16:21:26.312494+00:00
 -->

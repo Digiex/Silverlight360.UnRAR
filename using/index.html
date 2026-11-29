@@ -111,7 +111,7 @@
 <p>An app needs the C# side and the DLL beside <code>default.xex</code>:</p>
 <ul>
 <li><strong><code>Silverlight360.UnRAR.dll</code></strong>, <code>RarExtractor</code>, with <code>Silverlight360.UnRAR.xml</code> beside it for IntelliSense: a reference to the release's DLL, or a <code>ProjectReference</code> to the repository's <code>csharp/Silverlight360.UnRAR.csproj</code>.</li>
-<li><strong><code>unrar360.xex</code></strong>, as <code>Content</code>.</li>
+<li><strong><code>unrar360.dll</code></strong>, as <code>Content</code>.</li>
 </ul>
 <p>The C# side uses <code>NativeBuffer</code> from Silverlight360's <a href="https://digiex.github.io/Silverlight360/common-library/">common library</a>, Silverlight360.Common, for the progress the DLL writes. An app built with Silverlight360 references that library already, and its build puts <code>Silverlight360.Common.dll</code> in the package.</p>
 <p>In the app's project, as <code>sample/UnRarSample.csproj</code> has them:</p>
@@ -120,10 +120,10 @@
   &lt;!-- or, from a release: &lt;Reference Include=&quot;Silverlight360.UnRAR&quot;&gt;&lt;HintPath&gt;..\Silverlight360.UnRAR\Silverlight360.UnRAR.dll&lt;/HintPath&gt;&lt;/Reference&gt; --&gt;
 &lt;/ItemGroup&gt;
 &lt;ItemGroup&gt;
-  &lt;Content Include=&quot;..\Silverlight360.UnRAR\unrar360.xex&quot;&gt;&lt;Link&gt;unrar360.xex&lt;/Link&gt;&lt;/Content&gt;
+  &lt;Content Include=&quot;..\Silverlight360.UnRAR\unrar360.dll&quot;&gt;&lt;Link&gt;unrar360.dll&lt;/Link&gt;&lt;/Content&gt;
 &lt;/ItemGroup&gt;
 </code></pre>
-<p>Ship the release's <code>licenses/unrar.txt</code> and <code>THIRD-PARTY-NOTICES.md</code> with them: <code>unrar360.xex</code> is built from UnRAR's source, under its own license. Silverlight360.UnRAR's own license asks for a visible reference to <a href="https://github.com/Digiex/Silverlight360.UnRAR">https://github.com/Digiex/Silverlight360.UnRAR</a> in the app's documentation, credits or "about" information (see <a href="../licenses/">Licenses</a>).</p>
+<p>Ship the release's <code>licenses/unrar.txt</code> and <code>THIRD-PARTY-NOTICES.md</code> with them: <code>unrar360.dll</code> is built from UnRAR's source, under its own license. Silverlight360.UnRAR's own license asks for a visible reference to <a href="https://github.com/Digiex/Silverlight360.UnRAR">https://github.com/Digiex/Silverlight360.UnRAR</a> in the app's documentation, credits or "about" information (see <a href="../licenses/">Licenses</a>).</p>
 <h2 id="extracting">Extracting<a class="headerlink" href="#extracting" title="Permanent link">&para;</a></h2>
 <p><code>Extract</code> blocks until the archive is done, so call it on a thread of its own, never the UI's, and read the progress from the UI's:</p>
 <pre><code class="language-csharp">var rar = new RarExtractor();
